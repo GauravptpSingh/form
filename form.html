@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Design</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 25px 35px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      width: 420px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select.country-code {
+      width: 35%;
+    }
+
+    input.mobile {
+      width: 65%;
+    }
+
+    .checkbox {
+      margin-top: 15px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .checkbox a:hover {
+      text-decoration: underline;
+    }
+
+    .category {
+      margin-top: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .submit-btn:hover {
+      background: #43a047;
+    }
+
+    .clear-btn {
+      background: #f44336;
+      color: white;
+    }
+
+    .clear-btn:hover {
+      background: #e53935;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Form Design</h2>
+    <form>
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="father">Father's Name:</label>
+      <input type="text" id="father" name="father" placeholder="Enter your father's name">
+
+      <label for="address">Address:</label>
+      <input type="text" id="address" name="address" placeholder="Enter your address">
+
+      <label for="mobile">Mobile No:</label>
+      <div class="flex-row">
+        <select class="country-code" name="countryCode" required>
+          <option value="+91">+91 (India)</option>
+          <option value="+1">+1 (USA)</option>
+          <option value="+44">+44 (UK)</option>
+          <option value="+61">+61 (Australia)</option>
+          <option value="+81">+81 (Japan)</option>
+        </select>
+        <input type="number" id="mobile" class="mobile" name="mobile" placeholder="Enter mobile number" required>
+      </div>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email">
+
+      <label for="aadhar">Aadhaar No:</label>
+      <input type="number" id="aadhar" name="aadhar" placeholder="Enter 12-digit Aadhaar number" minlength="12" maxlength="12" required 
+      oninput="if(this.value.length > 12) this.value = this.value.slice(0,12);">
+
+      <label for="designation">Designation:</label>
+      <select id="designation" name="designation" required>
+        <option value="">Select designation</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="staff">Staff</option>
+      </select>
+
+      <div class="category">
+        <label>Category:</label>
+        <input type="radio" name="category" value="general"> General
+        <input type="radio" name="category" value="obc"> OBC
+        <input type="radio" name="category" value="scst"> SC/ST
+      </div>
+
+      <!-- Checkbox for Terms & Conditions at the bottom -->
+      <div class="checkbox">
+        <input type="checkbox" id="agree" name="agree" required>
+        <label for="agree">
+          I have read and agree to the 
+          <a href="terms.html" target="_blank">Terms & Conditions</a>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="submit-btn">Submit</button>
+        <button type="reset" class="clear-btn">Clear</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
